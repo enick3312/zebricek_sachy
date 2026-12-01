@@ -337,22 +337,34 @@
       "white" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "whiteBefore" : 1012,
       "whiteChange" : 25
+    },
+    {
+      "black" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
+      "blackBefore" : 1037,
+      "blackChange" : -23,
+      "date" : "2026-12-01T20:39:25Z",
+      "rated" : true,
+      "result" : "1-0",
+      "season" : 20263,
+      "white" : "EE9C959E-9AC9-436C-AB18-D693F6CBCBF8",
+      "whiteBefore" : 983,
+      "whiteChange" : 23
     }
   ],
-  "generated" : "2026-12-01T11:33:14Z",
+  "generated" : "2026-12-01T20:56:14Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
     {
       "draws" : 1,
       "form" : [
-        0,
         1,
         1,
         0,
-        1
+        1,
+        0
       ],
-      "games" : 15,
+      "games" : 16,
       "history" : [
         {
           "date" : "2026-11-13T20:30:20Z",
@@ -413,18 +425,27 @@
         {
           "date" : "2026-11-30T21:34:00Z",
           "rating" : 1037
+        },
+        {
+          "date" : "2026-12-01T20:39:25Z",
+          "rating" : 1014
         }
       ],
       "id" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "inactive" : false,
-      "lastPlayed" : "2026-11-30T21:34:00Z",
-      "losses" : 6,
+      "lastPlayed" : "2026-12-01T20:39:25Z",
+      "losses" : 7,
       "name" : "Tomáš Gabriel",
       "provisional" : false,
       "rank" : 2,
-      "rating" : 1037,
+      "rating" : 1014,
       "retired" : false,
       "seasons" : [
+        {
+          "change" : -23,
+          "games" : 1,
+          "season" : 20263
+        },
         {
           "change" : 37,
           "games" : 15,
@@ -490,9 +511,10 @@
       "form" : [
         0,
         1,
-        0
+        0,
+        1
       ],
-      "games" : 3,
+      "games" : 4,
       "history" : [
         {
           "date" : "2026-11-13T22:15:23Z",
@@ -505,17 +527,26 @@
         {
           "date" : "2026-11-20T23:55:25Z",
           "rating" : 983
+        },
+        {
+          "date" : "2026-12-01T20:39:25Z",
+          "rating" : 1006
         }
       ],
       "id" : "EE9C959E-9AC9-436C-AB18-D693F6CBCBF8",
       "inactive" : false,
-      "lastPlayed" : "2026-11-20T23:55:25Z",
+      "lastPlayed" : "2026-12-01T20:39:25Z",
       "losses" : 2,
       "name" : "Tomáš Rottenborn",
       "provisional" : true,
-      "rating" : 983,
+      "rating" : 1006,
       "retired" : false,
       "seasons" : [
+        {
+          "change" : 23,
+          "games" : 1,
+          "season" : 20263
+        },
         {
           "change" : -17,
           "games" : 3,
@@ -523,7 +554,7 @@
         }
       ],
       "startRating" : 1000,
-      "wins" : 1
+      "wins" : 2
     },
     {
       "draws" : 0,
