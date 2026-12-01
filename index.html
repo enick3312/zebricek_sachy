@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ect-template" content="9">
+<meta name="ect-template" content="10">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Šachový žebříček</title>
 <meta name="description" content="Otevřený hospodský šachový žebříček – zimní sezóna 2026/27">
@@ -412,7 +412,7 @@ function seasonWelcome(key) {
   const lines = ["Venku se probouzí jaro a šachovnice čekají na první jarní partii.",
     "Léto je tady – zahrádka i šachovnice čekají na první letní partii.",
     "Listí padá a u šachovnic se zase sedá. Na první podzimní partii se teprve čeká.",
-    "Venku mrzne a sníh tiše zasypává ulice. V hospodě ale hřeje lampa, pivo pění a figurky netrpělivě čekají na první zimní tah."];
+    "Venku mrzne, ale u šachovnic v hospodě je teplo. Na první zimní partii se teprve čeká."];
   const text = D.seasonMode === "quarterly" ? lines[key % 10] : "Nová sezóna začala – na první partii se teprve čeká.";
   return `<div class="card lastnight" style="--sc:${info.color}"><h2>${info.emoji} ${esc(info.name)} <small>začíná</small></h2>
     <p style="margin:0">${text}</p>${seasonNote(key)}</div>`;
