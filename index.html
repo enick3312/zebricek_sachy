@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ect-template" content="12">
+<meta name="ect-template" content="18">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Šachový žebříček</title>
 <meta name="description" content="Otevřený hospodský šachový žebříček – zimní sezóna 2026/27">
@@ -50,6 +50,7 @@
   .nightbar { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #f5c542, #e0702a 45%, #3b2a6b); }
   .nightbar i { position: absolute; top: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink);
                 border: 2px solid var(--card); }
+  .leader-animal { margin-left: 6px; font-size: 1.15em; }
   .reign { margin-left: 6px; font-size: .8rem; color: var(--gold); white-space: nowrap; }
   .seasonnote { margin: 10px 0 0; font-size: .92rem; color: var(--muted); }
   h2.hist { font-size: 1.05rem; margin: 22px 2px 10px; color: var(--muted); }
@@ -188,6 +189,14 @@ const dateShort = d => new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month:
 const timeOf = d => new Intl.DateTimeFormat("cs-CZ", { hour: "2-digit", minute: "2-digit" }).format(d);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
+const ANIMAL_PHOTOS = ["medved.jpg", "vlk.jpg", "zajic.jpg", "zaba.jpg", "vcela.jpg", "motyl.jpg", "delfin.jpg", "lev.jpg", "jezek.jpg", "veverka.jpg", "jelen.jpg", "tucnak.jpg"];
+const ANIMALS = [
+  { name: "Lední medvěd", gen: "ledního medvěda", emoji: "🐻‍❄️", color: "#7fb8e6" }, { name: "Vlk", gen: "vlka", emoji: "🐺", color: "#8a9bb0" },
+  { name: "Zajíc", gen: "zajíce", emoji: "🐇", color: "#9ccc65" }, { name: "Žába", gen: "žáby", emoji: "🐸", color: "#4caf50" },
+  { name: "Včela", gen: "včely", emoji: "🐝", color: "#f5c542" }, { name: "Motýl", gen: "motýla", emoji: "🦋", color: "#e87ba4" },
+  { name: "Delfín", gen: "delfína", emoji: "🐬", color: "#2a9df4" }, { name: "Lev", gen: "lva", emoji: "🦁", color: "#eda100" },
+  { name: "Ježek", gen: "ježka", emoji: "🦔", color: "#b07a4f" }, { name: "Veverka", gen: "veverky", emoji: "🐿️", color: "#e0702a" },
+  { name: "Jelen", gen: "jelena", emoji: "🦌", color: "#a0522d" }, { name: "Tučňák", gen: "tučňáka", emoji: "🐧", color: "#5b84ff" }];
 function seasonInfo(key) {
   const s = D.seasons.find(x => x.key === key) || { key };
   switch (D.seasonMode) {
@@ -198,7 +207,11 @@ function seasonInfo(key) {
     }
     case "monthly": {
       const d = new Date(s.year, (s.part || 1) - 1, 1);
-      return { name: cap(new Intl.DateTimeFormat("cs-CZ", { month: "long", year: "numeric" }).format(d)), span: "", emoji: "📅", color: "#5b84ff" };
+      const month = cap(new Intl.DateTimeFormat("cs-CZ", { month: "long", year: "numeric" }).format(d));
+      // A school/club ladder names its months after animals (same list as LadderAnimals in the app).
+      const a = CLUB() ? ANIMALS[(s.part || 1) - 1] : null;
+      if (a) return { name: `Sezóna ${a.gen}`, span: month, emoji: a.emoji, color: a.color };
+      return { name: month, span: "", emoji: "📅", color: "#5b84ff" };
     }
     case "yearly": return { name: `Rok ${s.year}`, span: "leden – prosinec", emoji: "📅", color: "#5b84ff" };
     default: return { name: s.name || `Sezóna ${key + 1}`, span: s.start ? `od ${dateShort(new Date(s.start))}` : "", emoji: "🏁", color: "#5b84ff" };
@@ -220,6 +233,8 @@ function relDay(iso) {
 }
 
 const player = id => D.players.find(p => p.id === id);
+// A school or club ladder (set in the app): no pub wording, "herní den" instead of "herní večer", no visitor counter.
+const CLUB = () => !!D && D.style === "club";
 const playerLink = id => `<a href="#hrac/${encodeURIComponent(id)}">${esc(player(id)?.name ?? "?")}</a>`;
 const formStrip = f => `<span class="form">${f.map(r => `<i class="${r === 1 ? "w" : r === 0 ? "l" : "d"}" title="${r === 1 ? "výhra" : r === 0 ? "prohra" : "remíza"}"></i>`).join("")}</span>`;
 const seasonStat = (p, key) => p.seasons.find(s => s.season === key);
@@ -239,7 +254,7 @@ function wins(id) {
   const keys = D.seasons.map(s => s.key).filter(k => k !== D.currentSeason && seasonChamp(k) === id).sort((a, b) => a - b);
   if (!keys.length) return "";
   return `<span class="wins">${keys.map(k => { const i = seasonInfo(k);
-    return `<span title="Vítěz sezóny: ${esc(i.name)}">${D.seasonMode === "quarterly" ? i.emoji : "🏆"}</span>`; }).join("")}</span>`;
+    return `<span title="Vítěz sezóny: ${esc(i.name)}">${D.seasonMode === "quarterly" || (CLUB() && D.seasonMode === "monthly") ? i.emoji : "🏆"}</span>`; }).join("")}</span>`;
 }
 
 // How long the leader has been first (user request): replays everyone's rating evening by evening and finds the evening
@@ -283,6 +298,11 @@ const RING_SVG = `<svg class="ring" viewBox="0 0 24 24" role="img" aria-label="P
   <stop offset="1" stop-color="#b8860b"/></linearGradient></defs>
   <ellipse cx="12" cy="13" rx="8.2" ry="7.2" fill="none" stroke="url(#gold)" stroke-width="3.4"/>
   <path d="M6.2 9.6 A7 6 0 0 1 12 6.6" fill="none" stroke="#fffbe0" stroke-width="1.1" stroke-linecap="round" opacity=".9"/></svg>`;
+// The leader's mark: the ring, or on a school/club ladder with animal months the current month's animal (user request).
+function LEADER() {
+  const a = CLUB() && D.seasonMode === "monthly" ? ANIMALS[(D.currentSeason % 100) - 1] : null;
+  return a ? `<span class="leader-animal" title="První místo v žebříčku">${a.emoji}</span>` : RING;
+}
 const RING = `<img class="ring-img" src="prsten-ikona.png" alt="Prsten moci" title="Prsten moci – první místo v žebříčku" onerror="this.outerHTML=RING_SVG">`;
 
 // ---------- Ladder table ----------
@@ -300,7 +320,7 @@ function viewTable() {
     const tag = p.retired ? `<span class="tag">ukončil</span>` : p.inactive ? `<span class="tag">neaktivní</span>`
       : p.provisional ? `<span class="tag new" title="Do pořadí se počítají hráči s nejméně ${D.settings.provisionalGames} ${D.settings.provisionalGames === 1 ? "partií" : "partiemi"}">je to nováček</span>` : "";
     return `<tr class="click ${rank === 1 ? "leader" : ""}" onclick="location.hash='hrac/${encodeURIComponent(p.id)}'">
-      <td class="rank ${rank === 1 ? "rank1" : ""}">${rank ?? "–"}${rank === 1 ? RING : ""}</td>
+      <td class="rank ${rank === 1 ? "rank1" : ""}">${rank ?? "–"}${rank === 1 ? LEADER() : ""}</td>
       <td>${esc(p.name)}${wins(p.id)}${rank === 1 ? reign(p.id) : ""}${tag}</td>
       <td class="n elo">${p.rating}${p.provisional ? "?" : ""}</td>
       <td class="n ${st ? cls(st.change) : "muted"}">${st ? signed(st.change) : "–"}</td>
@@ -323,7 +343,8 @@ function viewTable() {
 
 // ---------- Sovy a skřivani: ranking by the average time of day a player's games were played ----------
 // Žebříček has two sub-tabs: the Elo ranking and this one.
-const SUBTABS = on => `<div class="subtabs"><a href="#zebricek" class="${on === "zebricek" ? "on" : ""}">Elo</a>
+// School/club ladders have no "Sovy a skřivani" (user: it makes no sense for children), so no sub-tabs at all.
+const SUBTABS = on => CLUB() ? "" : `<div class="subtabs"><a href="#zebricek" class="${on === "zebricek" ? "on" : ""}">Elo</a>
   <a href="#sovy" class="${on === "sovy" ? "on" : ""}">🦉 Sovy a skřivani 🐦</a></div>`;
 
 function viewOwls() {
@@ -346,7 +367,7 @@ function viewOwls() {
       <td class="hide-sm" style="width:34%"><div class="nightbar"><i style="left:calc(${(pos * 100).toFixed(1)}% - 6px)"></i></div></td></tr>`;
   }).join("");
   return SUBTABS("sovy") + `<div class="controls"><span>Seřazeno podle průměrného času partií · nahoře sova (hraje nejpozději),
-      dole skřivan (nejdříve) · partie po půlnoci patří k předchozímu večeru</span></div>
+      dole skřivan (nejdříve)${CLUB() ? "" : " · partie po půlnoci patří k předchozímu večeru"}</span></div>
     <div class="card" style="padding:4px 6px"><table><thead><tr><th>#</th><th>Hráč</th><th class="n">Průměrný čas</th>
       <th class="n">Partie</th><th class="hide-sm">${clock(lo)} → ${clock(hi)}</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -405,7 +426,7 @@ function seasonSummary(key, final) {
   // "21 partií za 9 dní": from the first to the last game evening (user: a short season, lots of games).
   const days = Math.round((nights[evenings - 1] - nights[0]) / 86400000) + 1;
   const facts = [`<span class="nightfact">${partie(games.length)}${final && evenings > 1 ? ` za ${days} ${plural(days, "den", "dny", "dní")}` : ""}
-    · ${evenings} ${plural(evenings, "herní večer", "herní večery", "herních večerů")} · ${people.length} ${plural(people.length, "hráč", "hráči", "hráčů")}</span>`];
+    · ${evenings} ${CLUB() ? plural(evenings, "herní den", "herní dny", "herních dnů") : plural(evenings, "herní večer", "herní večery", "herních večerů")} · ${people.length} ${plural(people.length, "hráč", "hráči", "hráčů")}</span>`];
   const champ = seasonChamp(key);
   if (champ) {
     const st = seasonStat(player(champ), key);
@@ -440,7 +461,7 @@ function seasonSummary(key, final) {
 // spring 2027 switches to Glicko-2). Keys are quarterly season keys: year * 10 + 0 spring / 1 summer / 2 autumn / 3 winter.
 const SEASON_NOTES = { 20263: "Zimu ještě hrajeme na klasické Elo (jako FIDE). Od jara přecházíme na Glicko-2 (jako lichess)." };
 function seasonNote(key) {
-  const t = D.seasonMode === "quarterly" ? SEASON_NOTES[key] : null;
+  const t = D.seasonMode === "quarterly" && !CLUB() ? SEASON_NOTES[key] : null;
   return t ? `<p class="seasonnote">ℹ️ ${t}</p>` : "";
 }
 // A new season before its first game: a short seasonal welcome instead of empty numbers.
@@ -450,7 +471,7 @@ function seasonWelcome(key) {
     "Léto je tady – zahrádka i šachovnice čekají na první letní partii.",
     "Listí padá a u šachovnic se zase sedá. Na první podzimní partii se teprve čeká.",
     "Venku mrzne, ale u šachovnic v hospodě je teplo. Na první zimní partii se teprve čeká."];
-  const text = D.seasonMode === "quarterly" ? lines[key % 10] : "Nová sezóna začala – na první partii se teprve čeká.";
+  const text = D.seasonMode === "quarterly" && !CLUB() ? lines[key % 10] : "Nová sezóna začala – na první partii se teprve čeká.";
   return `<div class="card lastnight" style="--sc:${info.color}"><h2>${info.emoji} ${esc(info.name)} <small>začíná</small></h2>
     <p style="margin:0">${text}</p>${seasonNote(key)}</div>`;
 }
@@ -480,7 +501,7 @@ function viewNews() {
   // Day and date of the latest evening, e.g. "středa 18. listopadu 2026" (user: not "včera večer").
   const latest = evenings[0];
   return seasonSummaries() + card(latest, "Poslední události", dateLong(new Date(latest)))
-    + (evenings.length > 1 ? `<h2 class="hist">Historie herních večerů</h2>`
+    + (evenings.length > 1 ? `<h2 class="hist">${CLUB() ? "Historie herních dnů" : "Historie herních večerů"}</h2>`
        + evenings.slice(1).map(k => card(k, cap(dateLong(new Date(k))), "")).join("") : "");
 }
 
@@ -508,7 +529,7 @@ function viewGames() {
     const s = seasonInfo(gs[0].season);
     return `<div class="card"><div class="evening"><span>${cap(dateLong(new Date(k)))}</span>
       <span style="color:${s.color}">${s.emoji} ${esc(s.name)}</span></div>${gs.map(g => gameRow(g)).join("")}</div>`;
-  }).join("") + (anyUnrated ? `<p class="muted">* nehodnocená partie (nad limit partií se stejným soupeřem za večer)</p>` : "");
+  }).join("") + (anyUnrated ? `<p class="muted">* nehodnocená partie (nad limit partií se stejným soupeřem za ${CLUB() ? "den" : "večer"})</p>` : "");
 }
 
 // ---------- Rating over time (all players) ----------
@@ -648,7 +669,7 @@ function viewTrend() {
   return `<div class="card"><h2>Vývoj Elo všech hráčů</h2>
     <svg class="trend${motion ? " draw" : ""}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Vývoj Elo v čase">${grid}${ticks}${reveal}<g${motion ? ' clip-path="url(#reveal)"' : ""}>${glow}${order.map(p => lines.get(p.id)).join("")}</g>${labels}</svg>
     <div class="legend" id="legend">${legend}</div>
-    <p class="muted" style="font-size:.85rem;margin-bottom:0">Jeden sloupec = jeden herní večer. Tečka znamená, že hráč ten večer hrál. Klepnutím na jméno zvýrazníte jeho čáru.</p></div>`;
+    <p class="muted" style="font-size:.85rem;margin-bottom:0">${CLUB() ? "Jeden sloupec = jeden herní den. Tečka znamená, že hráč ten den hrál." : "Jeden sloupec = jeden herní večer. Tečka znamená, že hráč ten večer hrál."} Klepnutím na jméno zvýrazníte jeho čáru.</p></div>`;
 }
 
 // ---------- Seasons ----------
@@ -712,7 +733,7 @@ function viewPlayer(id) {
   return `<a class="back" href="#zebricek">← Žebříček</a>
     <div class="card"><span class="bigelo">${p.rating}${p.provisional ? "?" : ""}</span><h2 style="font-size:1.4rem">${esc(p.name)}${wins(p.id)}</h2>
       <div class="facts">
-        <div><b>${pos >= 0 ? pos + 1 + "." : "–"}${pos === 0 ? RING : ""}</b><span>pořadí</span></div>
+        <div><b>${pos >= 0 ? pos + 1 + "." : "–"}${pos === 0 ? LEADER() : ""}</b><span>pořadí</span></div>
         <div><b>${p.games}</b><span>partie</span></div>
         <div><b>${p.wins}–${p.draws}–${p.losses}</b><span>výhry–remízy–prohry</span></div>
         <div><b>${pct} %</b><span>úspěšnost</span></div>
@@ -742,7 +763,7 @@ function startReveal() {
 
 function render() {
   const h = decodeURIComponent(location.hash.replace(/^#/, ""));
-  const v = h.startsWith("hrac/") ? "hrac" : (["novinky", "partie", "vyvoj", "sezony", "sovy"].includes(h) ? h : "zebricek");
+  const v = h.startsWith("hrac/") ? "hrac" : (["novinky", "partie", "vyvoj", "sezony"].includes(h) || (h === "sovy" && !CLUB()) ? h : "zebricek");
   // The graph draws itself in when you open the tab (not when you tap a name or turn the phone).
   trendAnimate = v === "vyvoj" && lastView !== "vyvoj";
   if (v !== lastView) { lastView = v; countView(v); }
@@ -768,7 +789,14 @@ function seasonPhoto() {
     const m = new Date().getMonth() + 1;
     part = m >= 3 && m <= 5 ? 0 : m >= 6 && m <= 8 ? 1 : m >= 9 && m <= 11 ? 2 : 3;
   }
-  const file = SEASON_PHOTOS[part], img = new Image();
+  // A school/club ladder with animal months shows the month's animal photo (e.g. tucnak.jpg, uploaded next to
+  // index.html); without it, the season photo as usual.
+  const animal = CLUB() && D.seasonMode === "monthly" ? ANIMAL_PHOTOS[(D.currentSeason % 100) - 1] : null;
+  show(animal || SEASON_PHOTOS[part], animal ? SEASON_PHOTOS[part] : null);
+}
+function show(file, fallback) {
+  const img = new Image();
+  img.onerror = () => { if (fallback) show(fallback, null); };
   img.onload = () => {
     const h = document.querySelector("header");
     h.style.backgroundImage = `linear-gradient(90deg, rgba(12,10,9,.88) 0%, rgba(12,10,9,.55) 55%, rgba(12,10,9,.2)),
@@ -803,8 +831,10 @@ function init() {
 
 // Visitor stats (GoatCounter: no cookies, no personal data), only on the public github.io page, so local copies and
 // previews stay uncounted. Each tab counts as its own page; all player pages count together as "hrac".
+// A school/club ladder (D.style "club") is never counted: it is about children, and it would land in the pub's stats.
 const GOATCOUNTER = "zebricek-sachy";
-if (GOATCOUNTER && location.hostname.endsWith("github.io")) {
+function startCounter() {
+  if (!GOATCOUNTER || CLUB() || !location.hostname.endsWith("github.io")) return;
   window.goatcounter = { no_onload: true };
   const sc = document.createElement("script");
   sc.async = true;
@@ -830,7 +860,7 @@ function countView(tab) {
 
 fetch("zebricek.json?v=" + Date.now(), { cache: "no-store" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { D = d; init(); })
+  .then(d => { D = d; init(); startCounter(); })
   .catch(() => { $("#meta").textContent = "Data žebříčku (zebricek.json) se nepodařilo načíst."; });
 
 window.addEventListener("load", () => {
