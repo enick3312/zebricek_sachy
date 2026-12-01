@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ect-template" content="10">
+<meta name="ect-template" content="12">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Šachový žebříček</title>
 <meta name="description" content="Otevřený hospodský šachový žebříček – zimní sezóna 2026/27">
@@ -50,6 +50,7 @@
   .nightbar { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #f5c542, #e0702a 45%, #3b2a6b); }
   .nightbar i { position: absolute; top: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink);
                 border: 2px solid var(--card); }
+  .reign { margin-left: 6px; font-size: .8rem; color: var(--gold); white-space: nowrap; }
   .seasonnote { margin: 10px 0 0; font-size: .92rem; color: var(--muted); }
   h2.hist { font-size: 1.05rem; margin: 22px 2px 10px; color: var(--muted); }
   nav a { padding: 7px 14px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; }
@@ -65,6 +66,7 @@
   tr.click { cursor: pointer; }
   tr.click:hover td { background: color-mix(in srgb, var(--season) 7%, transparent); }
   .rank { font-weight: 800; width: 2.2em; }
+  td.rank1 { white-space: nowrap; width: auto; }
   .rank1 { color: var(--season); }
   .elo { font-weight: 700; }
   .plus { color: var(--win); font-weight: 600; }
@@ -240,7 +242,42 @@ function wins(id) {
     return `<span title="Vítěz sezóny: ${esc(i.name)}">${D.seasonMode === "quarterly" ? i.emoji : "🏆"}</span>`; }).join("")}</span>`;
 }
 
-const LORD = `<span class="tag lord" title="Vedoucí hráč žebříčku">pán prstenu</span>`;
+// How long the leader has been first (user request): replays everyone's rating evening by evening and finds the evening
+// since which this player has been top of the ranked players (enough rated games, not retired or inactive) without a break.
+function leaderSince(id) {
+  const min = D.settings.provisionalGames;
+  const out = new Set(D.players.filter(p => p.retired || p.inactive).map(p => p.id));
+  const rating = new Map(D.players.map(p => [p.id, p.startRating])), rated = new Map(), games = new Map();
+  const evenings = [...new Set(D.games.map(g => eveningKey(g.date).getTime()))].sort((a, b) => a - b);
+  let since = null;
+  for (const e of evenings) {
+    for (const g of D.games) if (eveningKey(g.date).getTime() === e) {
+      rating.set(g.white, g.whiteBefore + g.whiteChange);
+      rating.set(g.black, g.blackBefore + g.blackChange);
+      for (const pid of [g.white, g.black]) {
+        games.set(pid, (games.get(pid) || 0) + 1);
+        if (g.rated) rated.set(pid, (rated.get(pid) || 0) + 1);
+      }
+    }
+    const top = D.players.filter(p => !out.has(p.id) && (rated.get(p.id) || 0) >= min)
+      .sort((a, b) => rating.get(b.id) - rating.get(a.id) || (games.get(b.id) || 0) - (games.get(a.id) || 0)
+        || a.name.localeCompare(b.name, "cs"))[0];
+    if (top && top.id === id) { if (since === null) since = e; } else since = null;
+  }
+  return since;
+}
+function leaderDays(id) {
+  const since = leaderSince(id);
+  if (since === null) return null;
+  return { since, days: Math.max(0, Math.round((eveningKey(new Date().toISOString()).getTime() - since) / 86400000)) };
+}
+const daysText = n => `${n} ${plural(n, "den", "dny", "dní")}`;
+function reign(id) {
+  const r = leaderDays(id);
+  if (!r) return "";
+  return `<span class="reign" title="Na prvním místě od ${dateLong(new Date(r.since))}">${r.days === 0 ? "na čele od dneška" : `na čele ${daysText(r.days)}`}</span>`;
+}
+
 const RING_SVG = `<svg class="ring" viewBox="0 0 24 24" role="img" aria-label="Prsten moci"><title>Prsten moci – první místo v žebříčku</title>
   <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f5c542"/>
   <stop offset="1" stop-color="#b8860b"/></linearGradient></defs>
@@ -263,8 +300,8 @@ function viewTable() {
     const tag = p.retired ? `<span class="tag">ukončil</span>` : p.inactive ? `<span class="tag">neaktivní</span>`
       : p.provisional ? `<span class="tag new" title="Do pořadí se počítají hráči s nejméně ${D.settings.provisionalGames} ${D.settings.provisionalGames === 1 ? "partií" : "partiemi"}">je to nováček</span>` : "";
     return `<tr class="click ${rank === 1 ? "leader" : ""}" onclick="location.hash='hrac/${encodeURIComponent(p.id)}'">
-      <td class="rank ${rank === 1 ? "rank1" : ""}">${rank ?? "–"}</td>
-      <td>${esc(p.name)}${wins(p.id)}${rank === 1 ? RING + LORD : ""}${tag}</td>
+      <td class="rank ${rank === 1 ? "rank1" : ""}">${rank ?? "–"}${rank === 1 ? RING : ""}</td>
+      <td>${esc(p.name)}${wins(p.id)}${rank === 1 ? reign(p.id) : ""}${tag}</td>
       <td class="n elo">${p.rating}${p.provisional ? "?" : ""}</td>
       <td class="n ${st ? cls(st.change) : "muted"}">${st ? signed(st.change) : "–"}</td>
       <td class="n">${p.games}</td>
@@ -673,13 +710,14 @@ function viewPlayer(id) {
   const ranked = D.players.filter(x => !x.provisional && !x.retired && !x.inactive).sort((a, b) => b.rating - a.rating);
   const pos = ranked.findIndex(x => x.id === id);
   return `<a class="back" href="#zebricek">← Žebříček</a>
-    <div class="card"><span class="bigelo">${p.rating}${p.provisional ? "?" : ""}</span><h2 style="font-size:1.4rem">${esc(p.name)}${wins(p.id)}${pos === 0 ? RING + LORD : ""}</h2>
+    <div class="card"><span class="bigelo">${p.rating}${p.provisional ? "?" : ""}</span><h2 style="font-size:1.4rem">${esc(p.name)}${wins(p.id)}</h2>
       <div class="facts">
-        <div><b>${pos >= 0 ? pos + 1 + "." : "–"}</b><span>pořadí</span></div>
+        <div><b>${pos >= 0 ? pos + 1 + "." : "–"}${pos === 0 ? RING : ""}</b><span>pořadí</span></div>
         <div><b>${p.games}</b><span>partie</span></div>
         <div><b>${p.wins}–${p.draws}–${p.losses}</b><span>výhry–remízy–prohry</span></div>
         <div><b>${pct} %</b><span>úspěšnost</span></div>
         <div><b>${best}</b><span>nejvyšší Elo</span></div>
+        ${pos === 0 && leaderDays(id) ? `<div title="Na prvním místě od ${dateLong(new Date(leaderDays(id).since))}"><b>${leaderDays(id).days === 0 ? "od dneška" : daysText(leaderDays(id).days)}</b><span>na čele žebříčku</span></div>` : ""}
       </div>${chart(p)}</div>
     ${h2hRows ? `<div class="card"><h2>Vzájemné zápasy</h2><table><thead><tr><th>Soupeř</th><th class="n">Partie</th><th class="n">V–R–P</th><th class="n">Skóre</th></tr></thead><tbody>${h2hRows}</tbody></table></div>` : ""}
     ${mine.length ? `<div class="card"><h2>Poslední partie</h2>${[...mine].reverse().slice(0, 12).map(g =>
