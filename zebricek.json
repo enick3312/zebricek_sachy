@@ -1,5 +1,5 @@
 {
-  "currentSeason" : 20262,
+  "currentSeason" : 20263,
   "format" : 1,
   "games" : [
     {
@@ -339,7 +339,7 @@
       "whiteChange" : 25
     }
   ],
-  "generated" : "2026-11-30T21:34:30Z",
+  "generated" : "2026-12-01T07:17:35Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
@@ -781,6 +781,11 @@
   ],
   "seasonMode" : "quarterly",
   "seasons" : [
+    {
+      "key" : 20263,
+      "part" : 3,
+      "year" : 2026
+    },
     {
       "key" : 20262,
       "part" : 2,
