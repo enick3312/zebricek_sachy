@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ect-template" content="7">
+<meta name="ect-template" content="9">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Šachový žebříček</title>
 <meta name="description" content="Otevřený hospodský šachový žebříček – zimní sezóna 2026/27">
@@ -50,6 +50,7 @@
   .nightbar { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #f5c542, #e0702a 45%, #3b2a6b); }
   .nightbar i { position: absolute; top: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink);
                 border: 2px solid var(--card); }
+  .seasonnote { margin: 10px 0 0; font-size: .92rem; color: var(--muted); }
   h2.hist { font-size: 1.05rem; margin: 22px 2px 10px; color: var(--muted); }
   nav a { padding: 7px 14px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; }
   nav a.on { background: var(--season); color: #fff; }
@@ -396,7 +397,14 @@ function seasonSummary(key, final) {
   if (upset) facts.push(`<span class="nightfact"><span class="k">Překvapení sezóny:</span> ${playerLink(upset.g.white)} – ${playerLink(upset.g.black)}
       ${upset.g.result.replace("-", "–")} <span class="k">(rozdíl ${upset.gap} Elo)</span></span>`);
   return `<div class="card lastnight" style="--sc:${info.color}"><h2>${info.emoji} ${esc(info.name)} <small>${final ? "konečné výsledky" : "průběžně"}</small></h2>
-    <div class="nightfacts">${facts.join("")}</div></div>`;
+    <div class="nightfacts">${facts.join("")}</div>${final ? "" : seasonNote(key)}</div>`;
+}
+// Announcements for one season, shown in its card (user request 2026-12-01: winter 2026/27 keeps FIDE-style Elo,
+// spring 2027 switches to Glicko-2). Keys are quarterly season keys: year * 10 + 0 spring / 1 summer / 2 autumn / 3 winter.
+const SEASON_NOTES = { 20263: "Zimu ještě hrajeme na klasické Elo (jako FIDE). Od jara přecházíme na Glicko-2 (jako lichess)." };
+function seasonNote(key) {
+  const t = D.seasonMode === "quarterly" ? SEASON_NOTES[key] : null;
+  return t ? `<p class="seasonnote">ℹ️ ${t}</p>` : "";
 }
 // A new season before its first game: a short seasonal welcome instead of empty numbers.
 function seasonWelcome(key) {
@@ -404,17 +412,18 @@ function seasonWelcome(key) {
   const lines = ["Venku se probouzí jaro a šachovnice čekají na první jarní partii.",
     "Léto je tady – zahrádka i šachovnice čekají na první letní partii.",
     "Listí padá a u šachovnic se zase sedá. Na první podzimní partii se teprve čeká.",
-    "Venku mrzne, ale u šachovnic v hospodě je teplo. Na první zimní partii se teprve čeká."];
+    "Venku mrzne a sníh tiše zasypává ulice. V hospodě ale hřeje lampa, pivo pění a figurky netrpělivě čekají na první zimní tah."];
   const text = D.seasonMode === "quarterly" ? lines[key % 10] : "Nová sezóna začala – na první partii se teprve čeká.";
   return `<div class="card lastnight" style="--sc:${info.color}"><h2>${info.emoji} ${esc(info.name)} <small>začíná</small></h2>
-    <p style="margin:0">${text}</p></div>`;
+    <p style="margin:0">${text}</p>${seasonNote(key)}</div>`;
 }
 function seasonSummaries() {
   const cur = D.currentSeason;
   let out = seasonSummary(cur, false);
   const prev = D.seasons.map(s => s.key).filter(k => k < cur).sort((a, b) => b - a)[0];
   const start = seasonStart(cur);
-  if (prev !== undefined && start && Date.now() - start.getTime() < 28 * 86400000) out = seasonSummary(prev, true) + out;
+  // The new season comes first, the final results of the season just ended below it (user request).
+  if (prev !== undefined && start && Date.now() - start.getTime() < 28 * 86400000) out = out + seasonSummary(prev, true);
   return out;
 }
 
