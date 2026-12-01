@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ect-template" content="6">
+<meta name="ect-template" content="7">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Šachový žebříček</title>
 <meta name="description" content="Otevřený hospodský šachový žebříček – zimní sezóna 2026/27">
@@ -346,6 +346,78 @@ function eveningFacts(key, firstEvening) {
   return facts.join("");
 }
 
+// Short season summary at the top of Novinky: the current season so far, and – for the first four weeks of a new
+// season – the final results of the one that just ended. Everything comes from `games` and the players' season stats.
+function seasonStart(key) {
+  const s = D.seasons.find(x => x.key === key) || {};
+  switch (D.seasonMode) {
+    case "quarterly": return new Date(s.year ?? Math.floor(key / 10), [2, 5, 8, 11][s.part ?? key % 10], 1);
+    case "monthly": return new Date(s.year, (s.part || 1) - 1, 1);
+    case "yearly": return new Date(s.year, 0, 1);
+    default: return s.start ? new Date(s.start) : null;
+  }
+}
+function seasonSummary(key, final) {
+  const info = seasonInfo(key), min = D.settings.seasonMinGames;
+  const games = D.games.filter(g => g.season === key);
+  if (!games.length) return final ? "" : seasonWelcome(key);
+  const people = D.players.map(p => ({ p, st: seasonStat(p, key) })).filter(x => x.st);
+  const nights = [...new Set(games.map(g => eveningKey(g.date).getTime()))].sort((a, b) => a - b);
+  const evenings = nights.length;
+  // "21 partií za 9 dní": from the first to the last game evening (user: a short season, lots of games).
+  const days = Math.round((nights[evenings - 1] - nights[0]) / 86400000) + 1;
+  const facts = [`<span class="nightfact">${partie(games.length)}${final && evenings > 1 ? ` za ${days} ${plural(days, "den", "dny", "dní")}` : ""}
+    · ${evenings} ${plural(evenings, "herní večer", "herní večery", "herních večerů")} · ${people.length} ${plural(people.length, "hráč", "hráči", "hráčů")}</span>`];
+  const champ = seasonChamp(key);
+  if (champ) {
+    const st = seasonStat(player(champ), key);
+    facts.push(`<span class="nightfact"><span class="k">${final ? "👑 Vítěz sezóny" : "Vede"}:</span> ${playerLink(champ)} <span class="${cls(st.change)}">${signed(st.change)}</span></span>`);
+  } else {
+    facts.push(`<span class="nightfact"><span class="k">${final ? "Vítěz sezóny:" : "Vede:"}</span> ${final ? "nikdo" : "zatím nikdo"} nemá ${partie(min)}</span>`);
+  }
+  const busiest = people.slice().sort((a, b) => b.st.games - a.st.games)[0];
+  if (busiest && busiest.st.games > 1)
+    facts.push(`<span class="nightfact"><span class="k">Nejvíc partií:</span> ${playerLink(busiest.p.id)} <span class="k">(${busiest.st.games})</span></span>`);
+  // Longest run of wins in a row within the season (games are in replay order).
+  const run = new Map(); let streak = null;
+  for (const g of games) {
+    for (const [id, won] of [[g.white, g.result === "1-0"], [g.black, g.result === "0-1"]]) {
+      const n = won ? (run.get(id) || 0) + 1 : 0;
+      run.set(id, n);
+      if (n >= 3 && (!streak || n > streak.n)) streak = { id, n };
+    }
+  }
+  if (streak) facts.push(`<span class="nightfact"><span class="k">Nejdelší série výher:</span> ${playerLink(streak.id)} <span class="k">(${streak.n})</span></span>`);
+  let upset = null;
+  for (const g of games) {
+    const gap = g.result === "1-0" ? g.blackBefore - g.whiteBefore : g.result === "0-1" ? g.whiteBefore - g.blackBefore : 0;
+    if (gap >= 50 && (!upset || gap > upset.gap)) upset = { g, gap };
+  }
+  if (upset) facts.push(`<span class="nightfact"><span class="k">Překvapení sezóny:</span> ${playerLink(upset.g.white)} – ${playerLink(upset.g.black)}
+      ${upset.g.result.replace("-", "–")} <span class="k">(rozdíl ${upset.gap} Elo)</span></span>`);
+  return `<div class="card lastnight" style="--sc:${info.color}"><h2>${info.emoji} ${esc(info.name)} <small>${final ? "konečné výsledky" : "průběžně"}</small></h2>
+    <div class="nightfacts">${facts.join("")}</div></div>`;
+}
+// A new season before its first game: a short seasonal welcome instead of empty numbers.
+function seasonWelcome(key) {
+  const info = seasonInfo(key);
+  const lines = ["Venku se probouzí jaro a šachovnice čekají na první jarní partii.",
+    "Léto je tady – zahrádka i šachovnice čekají na první letní partii.",
+    "Listí padá a u šachovnic se zase sedá. Na první podzimní partii se teprve čeká.",
+    "Venku mrzne, ale u šachovnic v hospodě je teplo. Na první zimní partii se teprve čeká."];
+  const text = D.seasonMode === "quarterly" ? lines[key % 10] : "Nová sezóna začala – na první partii se teprve čeká.";
+  return `<div class="card lastnight" style="--sc:${info.color}"><h2>${info.emoji} ${esc(info.name)} <small>začíná</small></h2>
+    <p style="margin:0">${text}</p></div>`;
+}
+function seasonSummaries() {
+  const cur = D.currentSeason;
+  let out = seasonSummary(cur, false);
+  const prev = D.seasons.map(s => s.key).filter(k => k < cur).sort((a, b) => b - a)[0];
+  const start = seasonStart(cur);
+  if (prev !== undefined && start && Date.now() - start.getTime() < 28 * 86400000) out = seasonSummary(prev, true) + out;
+  return out;
+}
+
 function viewNews() {
   if (!D.games.length) return `<div class="card muted">Zatím se nehrálo.</div>`;
   const firstEvening = new Map();
@@ -361,7 +433,7 @@ function viewNews() {
   };
   // Day and date of the latest evening, e.g. "středa 18. listopadu 2026" (user: not "včera večer").
   const latest = evenings[0];
-  return card(latest, "Poslední události", dateLong(new Date(latest)))
+  return seasonSummaries() + card(latest, "Poslední události", dateLong(new Date(latest)))
     + (evenings.length > 1 ? `<h2 class="hist">Historie herních večerů</h2>`
        + evenings.slice(1).map(k => card(k, cap(dateLong(new Date(k))), "")).join("") : "");
 }
