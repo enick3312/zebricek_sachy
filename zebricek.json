@@ -349,9 +349,33 @@
       "white" : "EE9C959E-9AC9-436C-AB18-D693F6CBCBF8",
       "whiteBefore" : 983,
       "whiteChange" : 23
+    },
+    {
+      "black" : "62AF7DA8-7C4E-4280-B3F1-ACFAD7455694",
+      "blackBefore" : 1079,
+      "blackChange" : 15,
+      "date" : "2026-12-03T21:12:29Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 20263,
+      "white" : "7B0AB26D-1CF8-40F0-B769-780A14D773C1",
+      "whiteBefore" : 988,
+      "whiteChange" : -15
+    },
+    {
+      "black" : "62AF7DA8-7C4E-4280-B3F1-ACFAD7455694",
+      "blackBefore" : 1093,
+      "blackChange" : 16,
+      "date" : "2026-12-03T21:12:41Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 20263,
+      "white" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
+      "whiteBefore" : 1014,
+      "whiteChange" : -16
     }
   ],
-  "generated" : "2026-12-01T20:56:17Z",
+  "generated" : "2026-12-03T21:13:05Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
@@ -359,12 +383,12 @@
       "draws" : 1,
       "form" : [
         1,
-        1,
         0,
         1,
+        0,
         0
       ],
-      "games" : 16,
+      "games" : 17,
       "history" : [
         {
           "date" : "2026-11-13T20:30:20Z",
@@ -429,21 +453,25 @@
         {
           "date" : "2026-12-01T20:39:25Z",
           "rating" : 1014
+        },
+        {
+          "date" : "2026-12-03T21:12:41Z",
+          "rating" : 999
         }
       ],
       "id" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "inactive" : false,
-      "lastPlayed" : "2026-12-01T20:39:25Z",
-      "losses" : 7,
+      "lastPlayed" : "2026-12-03T21:12:41Z",
+      "losses" : 8,
       "name" : "Tomáš Gabriel",
       "provisional" : false,
       "rank" : 2,
-      "rating" : 1014,
+      "rating" : 999,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -23,
-          "games" : 1,
+          "change" : -39,
+          "games" : 2,
           "season" : 20263
         },
         {
@@ -459,12 +487,12 @@
       "draws" : 0,
       "form" : [
         0,
+        1,
+        1,
         0,
-        1,
-        1,
         0
       ],
-      "games" : 5,
+      "games" : 6,
       "history" : [
         {
           "date" : "2026-11-13T20:30:20Z",
@@ -485,18 +513,27 @@
         {
           "date" : "2026-11-21T21:52:21Z",
           "rating" : 988
+        },
+        {
+          "date" : "2026-12-03T21:12:29Z",
+          "rating" : 974
         }
       ],
       "id" : "7B0AB26D-1CF8-40F0-B769-780A14D773C1",
       "inactive" : false,
-      "lastPlayed" : "2026-11-21T21:52:21Z",
-      "losses" : 3,
+      "lastPlayed" : "2026-12-03T21:12:29Z",
+      "losses" : 4,
       "name" : "Jan Jirásek",
       "provisional" : false,
       "rank" : 3,
-      "rating" : 988,
+      "rating" : 974,
       "retired" : false,
       "seasons" : [
+        {
+          "change" : -15,
+          "games" : 1,
+          "season" : 20263
+        },
         {
           "change" : -12,
           "games" : 5,
@@ -559,13 +596,13 @@
     {
       "draws" : 0,
       "form" : [
-        1,
+        0,
         1,
         0,
         1,
-        0
+        1
       ],
-      "games" : 13,
+      "games" : 15,
       "history" : [
         {
           "date" : "2026-11-13T22:15:23Z",
@@ -618,18 +655,31 @@
         {
           "date" : "2026-11-30T21:34:00Z",
           "rating" : 1079
+        },
+        {
+          "date" : "2026-12-03T21:12:29Z",
+          "rating" : 1093
+        },
+        {
+          "date" : "2026-12-03T21:12:41Z",
+          "rating" : 1109
         }
       ],
       "id" : "62AF7DA8-7C4E-4280-B3F1-ACFAD7455694",
       "inactive" : false,
-      "lastPlayed" : "2026-11-30T21:34:00Z",
+      "lastPlayed" : "2026-12-03T21:12:41Z",
       "losses" : 3,
       "name" : "Mikita Elinov",
       "provisional" : false,
       "rank" : 1,
-      "rating" : 1079,
+      "rating" : 1109,
       "retired" : false,
       "seasons" : [
+        {
+          "change" : 30,
+          "games" : 2,
+          "season" : 20263
+        },
         {
           "change" : 79,
           "games" : 13,
@@ -637,7 +687,7 @@
         }
       ],
       "startRating" : 1000,
-      "wins" : 10
+      "wins" : 12
     },
     {
       "draws" : 0,
