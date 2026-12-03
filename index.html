@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ect-template" content="18">
+<meta name="ect-template" content="19">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Šachový žebříček</title>
 <meta name="description" content="Otevřený hospodský šachový žebříček – zimní sezóna 2026/27">
@@ -559,9 +559,11 @@ function monoPath(P) {
   return d;
 }
 
-// Surname for the end-of-line labels ("Baran, Vojtěch" → Baran, "Mikita Elinov" → Elinov); full name if two share it.
+// End-of-line labels. Pub: surname ("Baran, Vojtěch" → Baran, "Mikita Elinov" → Elinov). School/club pages publish
+// "Jan N.", so there it's the first name (Jan) – user request, template 19. The published name if two share a label.
 function shortNames(people) {
-  const sur = p => p.name.includes(",") ? p.name.split(",")[0].trim() : p.name.trim().split(/\s+/).pop();
+  const sur = CLUB() ? p => p.name.trim().split(/\s+/)[0]
+    : p => p.name.includes(",") ? p.name.split(",")[0].trim() : p.name.trim().split(/\s+/).pop();
   const count = new Map();
   people.forEach(p => count.set(sur(p), (count.get(sur(p)) || 0) + 1));
   return new Map(people.map(p => [p.id, count.get(sur(p)) > 1 ? p.name : sur(p)]));
