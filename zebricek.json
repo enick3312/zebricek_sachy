@@ -373,9 +373,21 @@
       "white" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "whiteBefore" : 1014,
       "whiteChange" : -16
+    },
+    {
+      "black" : "4F348878-5F7C-44B5-8493-4F95775B53B1",
+      "blackBefore" : 929,
+      "blackChange" : -10,
+      "date" : "2026-12-04T20:27:25Z",
+      "rated" : true,
+      "result" : "1-0",
+      "season" : 20263,
+      "white" : "62AF7DA8-7C4E-4280-B3F1-ACFAD7455694",
+      "whiteBefore" : 1109,
+      "whiteChange" : 10
     }
   ],
-  "generated" : "2026-12-03T21:13:05Z",
+  "generated" : "2026-12-04T20:27:35Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
@@ -596,13 +608,13 @@
     {
       "draws" : 0,
       "form" : [
-        0,
         1,
         0,
+        1,
         1,
         1
       ],
-      "games" : 15,
+      "games" : 16,
       "history" : [
         {
           "date" : "2026-11-13T22:15:23Z",
@@ -663,21 +675,25 @@
         {
           "date" : "2026-12-03T21:12:41Z",
           "rating" : 1109
+        },
+        {
+          "date" : "2026-12-04T20:27:25Z",
+          "rating" : 1119
         }
       ],
       "id" : "62AF7DA8-7C4E-4280-B3F1-ACFAD7455694",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T21:12:41Z",
+      "lastPlayed" : "2026-12-04T20:27:25Z",
       "losses" : 3,
       "name" : "Mikita Elinov",
       "provisional" : false,
       "rank" : 1,
-      "rating" : 1109,
+      "rating" : 1119,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 30,
-          "games" : 2,
+          "change" : 41,
+          "games" : 3,
           "season" : 20263
         },
         {
@@ -687,18 +703,18 @@
         }
       ],
       "startRating" : 1000,
-      "wins" : 12
+      "wins" : 13
     },
     {
       "draws" : 0,
       "form" : [
+        0,
+        0,
+        0,
         1,
-        0,
-        0,
-        0,
-        1
+        0
       ],
-      "games" : 12,
+      "games" : 13,
       "history" : [
         {
           "date" : "2026-11-18T19:34:21Z",
@@ -747,18 +763,27 @@
         {
           "date" : "2026-11-30T20:57:19Z",
           "rating" : 929
+        },
+        {
+          "date" : "2026-12-04T20:27:25Z",
+          "rating" : 918
         }
       ],
       "id" : "4F348878-5F7C-44B5-8493-4F95775B53B1",
       "inactive" : false,
-      "lastPlayed" : "2026-11-30T20:57:19Z",
-      "losses" : 9,
+      "lastPlayed" : "2026-12-04T20:27:25Z",
+      "losses" : 10,
       "name" : "Michal Čekan",
       "provisional" : false,
       "rank" : 5,
-      "rating" : 929,
+      "rating" : 918,
       "retired" : false,
       "seasons" : [
+        {
+          "change" : -10,
+          "games" : 1,
+          "season" : 20263
+        },
         {
           "change" : -71,
           "games" : 12,
