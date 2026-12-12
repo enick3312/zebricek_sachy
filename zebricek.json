@@ -469,9 +469,21 @@
       "white" : "BD886FE5-C021-4C5E-B8A6-F3CD2A552B16",
       "whiteBefore" : 1038,
       "whiteChange" : 15
+    },
+    {
+      "black" : "62AF7DA8-7C4E-4280-B3F1-ACFAD7455694",
+      "blackBefore" : 1125,
+      "blackChange" : 16,
+      "date" : "2026-12-12T22:24:22Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 20263,
+      "white" : "BD886FE5-C021-4C5E-B8A6-F3CD2A552B16",
+      "whiteBefore" : 1053,
+      "whiteChange" : -16
     }
   ],
-  "generated" : "2026-12-12T22:03:41Z",
+  "generated" : "2026-12-12T22:24:58Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
@@ -708,13 +720,13 @@
     {
       "draws" : 0,
       "form" : [
-        1,
         0,
+        1,
         1,
         1,
         1
       ],
-      "games" : 20,
+      "games" : 21,
       "history" : [
         {
           "date" : "2026-11-13T22:15:23Z",
@@ -795,21 +807,25 @@
         {
           "date" : "2026-12-07T21:18:25Z",
           "rating" : 1125
+        },
+        {
+          "date" : "2026-12-12T22:24:22Z",
+          "rating" : 1141
         }
       ],
       "id" : "62AF7DA8-7C4E-4280-B3F1-ACFAD7455694",
       "inactive" : false,
-      "lastPlayed" : "2026-12-07T21:18:25Z",
+      "lastPlayed" : "2026-12-12T22:24:22Z",
       "losses" : 4,
       "name" : "Mikita Elinov",
       "provisional" : false,
       "rank" : 1,
-      "rating" : 1125,
+      "rating" : 1141,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 46,
-          "games" : 7,
+          "change" : 62,
+          "games" : 8,
           "season" : 20263
         },
         {
@@ -819,7 +835,7 @@
         }
       ],
       "startRating" : 1000,
-      "wins" : 16
+      "wins" : 17
     },
     {
       "draws" : 0,
@@ -979,13 +995,13 @@
     {
       "draws" : 0,
       "form" : [
-        0,
         1,
         1,
         1,
-        1
+        1,
+        0
       ],
-      "games" : 5,
+      "games" : 6,
       "history" : [
         {
           "date" : "2026-11-20T22:43:26Z",
@@ -1006,21 +1022,25 @@
         {
           "date" : "2026-12-12T22:03:24Z",
           "rating" : 1053
+        },
+        {
+          "date" : "2026-12-12T22:24:22Z",
+          "rating" : 1037
         }
       ],
       "id" : "BD886FE5-C021-4C5E-B8A6-F3CD2A552B16",
       "inactive" : false,
-      "lastPlayed" : "2026-12-12T22:03:24Z",
-      "losses" : 1,
+      "lastPlayed" : "2026-12-12T22:24:22Z",
+      "losses" : 2,
       "name" : "Jiří Baudis",
       "provisional" : false,
       "rank" : 2,
-      "rating" : 1053,
+      "rating" : 1037,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 31,
-          "games" : 2,
+          "change" : 15,
+          "games" : 3,
           "season" : 20263
         },
         {
