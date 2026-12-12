@@ -445,22 +445,34 @@
       "white" : "62AF7DA8-7C4E-4280-B3F1-ACFAD7455694",
       "whiteBefore" : 1113,
       "whiteChange" : 12
+    },
+    {
+      "black" : "BD886FE5-C021-4C5E-B8A6-F3CD2A552B16",
+      "blackBefore" : 1021,
+      "blackChange" : 17,
+      "date" : "2026-12-12T21:35:00Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 20263,
+      "white" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
+      "whiteBefore" : 962,
+      "whiteChange" : -17
     }
   ],
-  "generated" : "2026-12-10T13:43:54Z",
+  "generated" : "2026-12-12T21:35:15Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
     {
       "draws" : 1,
       "form" : [
-        1,
+        0,
         0,
         0,
         0,
         0
       ],
-      "games" : 19,
+      "games" : 20,
       "history" : [
         {
           "date" : "2026-11-13T20:30:20Z",
@@ -537,21 +549,25 @@
         {
           "date" : "2026-12-07T21:18:25Z",
           "rating" : 962
+        },
+        {
+          "date" : "2026-12-12T21:35:00Z",
+          "rating" : 945
         }
       ],
       "id" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "inactive" : false,
-      "lastPlayed" : "2026-12-07T21:18:25Z",
-      "losses" : 10,
+      "lastPlayed" : "2026-12-12T21:35:00Z",
+      "losses" : 11,
       "name" : "Tomáš Gabriel",
       "provisional" : false,
-      "rank" : 3,
-      "rating" : 962,
+      "rank" : 5,
+      "rating" : 945,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -75,
-          "games" : 4,
+          "change" : -92,
+          "games" : 5,
           "season" : 20263
         },
         {
@@ -875,7 +891,7 @@
       "losses" : 12,
       "name" : "Michal Čekan",
       "provisional" : false,
-      "rank" : 5,
+      "rank" : 4,
       "rating" : 950,
       "retired" : false,
       "seasons" : [
@@ -949,9 +965,10 @@
       "form" : [
         0,
         1,
+        1,
         1
       ],
-      "games" : 3,
+      "games" : 4,
       "history" : [
         {
           "date" : "2026-11-20T22:43:26Z",
@@ -964,17 +981,26 @@
         {
           "date" : "2026-11-20T23:55:25Z",
           "rating" : 1021
+        },
+        {
+          "date" : "2026-12-12T21:35:00Z",
+          "rating" : 1038
         }
       ],
       "id" : "BD886FE5-C021-4C5E-B8A6-F3CD2A552B16",
       "inactive" : false,
-      "lastPlayed" : "2026-11-20T23:55:25Z",
+      "lastPlayed" : "2026-12-12T21:35:00Z",
       "losses" : 1,
       "name" : "Jiří Baudis",
       "provisional" : true,
-      "rating" : 1021,
+      "rating" : 1038,
       "retired" : false,
       "seasons" : [
+        {
+          "change" : 17,
+          "games" : 1,
+          "season" : 20263
+        },
         {
           "change" : 21,
           "games" : 3,
@@ -982,7 +1008,7 @@
         }
       ],
       "startRating" : 1000,
-      "wins" : 2
+      "wins" : 3
     }
   ],
   "seasonMode" : "quarterly",
