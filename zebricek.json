@@ -493,9 +493,21 @@
       "white" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "whiteBefore" : 931,
       "whiteChange" : 21
+    },
+    {
+      "black" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
+      "blackBefore" : 952,
+      "blackChange" : 21,
+      "date" : "2026-12-16T21:16:42Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 20263,
+      "white" : "7B0AB26D-1CF8-40F0-B769-780A14D773C1",
+      "whiteBefore" : 974,
+      "whiteChange" : -21
     }
   ],
-  "generated" : "2026-12-16T20:28:59Z",
+  "generated" : "2026-12-16T21:17:06Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
@@ -505,10 +517,10 @@
         0,
         0,
         0,
-        0,
+        1,
         1
       ],
-      "games" : 22,
+      "games" : 23,
       "history" : [
         {
           "date" : "2026-11-13T20:30:20Z",
@@ -597,21 +609,25 @@
         {
           "date" : "2026-12-16T20:28:27Z",
           "rating" : 952
+        },
+        {
+          "date" : "2026-12-16T21:16:42Z",
+          "rating" : 973
         }
       ],
       "id" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "inactive" : false,
-      "lastPlayed" : "2026-12-16T20:28:27Z",
+      "lastPlayed" : "2026-12-16T21:16:42Z",
       "losses" : 12,
       "name" : "Tomáš Gabriel",
       "provisional" : false,
-      "rank" : 5,
-      "rating" : 952,
+      "rank" : 3,
+      "rating" : 973,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -86,
-          "games" : 7,
+          "change" : -64,
+          "games" : 8,
           "season" : 20263
         },
         {
@@ -621,18 +637,18 @@
         }
       ],
       "startRating" : 1000,
-      "wins" : 9
+      "wins" : 10
     },
     {
       "draws" : 0,
       "form" : [
+        1,
+        1,
         0,
-        1,
-        1,
         0,
         0
       ],
-      "games" : 6,
+      "games" : 7,
       "history" : [
         {
           "date" : "2026-11-13T20:30:20Z",
@@ -657,21 +673,25 @@
         {
           "date" : "2026-12-03T21:12:29Z",
           "rating" : 974
+        },
+        {
+          "date" : "2026-12-16T21:16:42Z",
+          "rating" : 952
         }
       ],
       "id" : "7B0AB26D-1CF8-40F0-B769-780A14D773C1",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T21:12:29Z",
-      "losses" : 4,
+      "lastPlayed" : "2026-12-16T21:16:42Z",
+      "losses" : 5,
       "name" : "Jan Jirásek",
       "provisional" : false,
-      "rank" : 3,
-      "rating" : 974,
+      "rank" : 5,
+      "rating" : 952,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -15,
-          "games" : 1,
+          "change" : -36,
+          "games" : 2,
           "season" : 20263
         },
         {
