@@ -541,9 +541,21 @@
       "white" : "370EB6EA-355A-4A8B-B267-D1A4B0FCEEF5",
       "whiteBefore" : 1000,
       "whiteChange" : -22
+    },
+    {
+      "black" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
+      "blackBefore" : 994,
+      "blackChange" : 19,
+      "date" : "2026-12-24T23:18:52Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 20263,
+      "white" : "370EB6EA-355A-4A8B-B267-D1A4B0FCEEF5",
+      "whiteBefore" : 978,
+      "whiteChange" : -19
     }
   ],
-  "generated" : "2026-12-24T22:59:12Z",
+  "generated" : "2026-12-24T23:19:19Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
@@ -551,12 +563,12 @@
       "draws" : 2,
       "form" : [
         1,
-        1,
         0,
         0.5,
+        1,
         1
       ],
-      "games" : 26,
+      "games" : 27,
       "history" : [
         {
           "date" : "2026-11-13T20:30:20Z",
@@ -661,21 +673,25 @@
         {
           "date" : "2026-12-24T22:58:47Z",
           "rating" : 994
+        },
+        {
+          "date" : "2026-12-24T23:18:52Z",
+          "rating" : 1013
         }
       ],
       "id" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "inactive" : false,
-      "lastPlayed" : "2026-12-24T22:58:47Z",
+      "lastPlayed" : "2026-12-24T23:18:52Z",
       "losses" : 13,
       "name" : "Tomáš Gabriel",
       "provisional" : false,
       "rank" : 3,
-      "rating" : 994,
+      "rating" : 1013,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -44,
-          "games" : 11,
+          "change" : -25,
+          "games" : 12,
           "season" : 20263
         },
         {
@@ -685,7 +701,7 @@
         }
       ],
       "startRating" : 1000,
-      "wins" : 11
+      "wins" : 12
     },
     {
       "draws" : 0,
@@ -1151,27 +1167,32 @@
     {
       "draws" : 0,
       "form" : [
+        0,
         0
       ],
-      "games" : 1,
+      "games" : 2,
       "history" : [
         {
           "date" : "2026-12-24T22:58:47Z",
           "rating" : 978
+        },
+        {
+          "date" : "2026-12-24T23:18:52Z",
+          "rating" : 959
         }
       ],
       "id" : "370EB6EA-355A-4A8B-B267-D1A4B0FCEEF5",
       "inactive" : false,
-      "lastPlayed" : "2026-12-24T22:58:47Z",
-      "losses" : 1,
+      "lastPlayed" : "2026-12-24T23:18:52Z",
+      "losses" : 2,
       "name" : "Ota Schrank",
       "provisional" : true,
-      "rating" : 978,
+      "rating" : 959,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -22,
-          "games" : 1,
+          "change" : -41,
+          "games" : 2,
           "season" : 20263
         }
       ],
