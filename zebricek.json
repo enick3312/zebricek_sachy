@@ -577,22 +577,34 @@
       "white" : "4F348878-5F7C-44B5-8493-4F95775B53B1",
       "whiteBefore" : 928,
       "whiteChange" : -9
+    },
+    {
+      "black" : "C68C07AE-0252-4744-BE7D-3717C14D7C1F",
+      "blackBefore" : 985,
+      "blackChange" : -20,
+      "date" : "2026-12-26T21:58:53Z",
+      "rated" : true,
+      "result" : "1-0",
+      "season" : 20263,
+      "white" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
+      "whiteBefore" : 990,
+      "whiteChange" : 20
     }
   ],
-  "generated" : "2026-12-26T21:52:14Z",
+  "generated" : "2026-12-26T21:59:10Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
     {
       "draws" : 2,
       "form" : [
-        0,
         0.5,
         1,
         1,
-        0
+        0,
+        1
       ],
-      "games" : 28,
+      "games" : 29,
       "history" : [
         {
           "date" : "2026-11-13T20:30:20Z",
@@ -705,21 +717,25 @@
         {
           "date" : "2026-12-26T21:20:21Z",
           "rating" : 990
+        },
+        {
+          "date" : "2026-12-26T21:58:53Z",
+          "rating" : 1009
         }
       ],
       "id" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "inactive" : false,
-      "lastPlayed" : "2026-12-26T21:20:21Z",
+      "lastPlayed" : "2026-12-26T21:58:53Z",
       "losses" : 14,
       "name" : "Tomáš Gabriel",
       "provisional" : false,
       "rank" : 3,
-      "rating" : 990,
+      "rating" : 1009,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -47,
-          "games" : 13,
+          "change" : -28,
+          "games" : 14,
           "season" : 20263
         },
         {
@@ -729,7 +745,7 @@
         }
       ],
       "startRating" : 1000,
-      "wins" : 12
+      "wins" : 13
     },
     {
       "draws" : 0,
@@ -1092,13 +1108,13 @@
     {
       "draws" : 1,
       "form" : [
-        0,
         1,
         0,
         0,
-        1
+        1,
+        0
       ],
-      "games" : 6,
+      "games" : 7,
       "history" : [
         {
           "date" : "2026-11-20T21:01:11Z",
@@ -1123,21 +1139,25 @@
         {
           "date" : "2026-12-26T21:20:21Z",
           "rating" : 985
+        },
+        {
+          "date" : "2026-12-26T21:58:53Z",
+          "rating" : 965
         }
       ],
       "id" : "C68C07AE-0252-4744-BE7D-3717C14D7C1F",
       "inactive" : false,
-      "lastPlayed" : "2026-12-26T21:20:21Z",
-      "losses" : 3,
+      "lastPlayed" : "2026-12-26T21:58:53Z",
+      "losses" : 4,
       "name" : "Petr Hájek",
       "provisional" : false,
       "rank" : 4,
-      "rating" : 985,
+      "rating" : 965,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 23,
-          "games" : 1,
+          "change" : 3,
+          "games" : 2,
           "season" : 20263
         },
         {
