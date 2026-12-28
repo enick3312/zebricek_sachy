@@ -625,22 +625,34 @@
       "white" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "whiteBefore" : 1014,
       "whiteChange" : -12
+    },
+    {
+      "black" : "62AF7DA8-7C4E-4280-B3F1-ACFAD7455694",
+      "blackBefore" : 1151,
+      "blackChange" : 12,
+      "date" : "2026-12-28T23:06:39Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 20263,
+      "white" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
+      "whiteBefore" : 1002,
+      "whiteChange" : -6
     }
   ],
-  "generated" : "2026-12-28T22:03:04Z",
+  "generated" : "2026-12-28T23:06:53Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
     {
       "draws" : 2,
       "form" : [
+        1,
+        1,
         0,
-        1,
-        1,
         0,
         0
       ],
-      "games" : 32,
+      "games" : 33,
       "history" : [
         {
           "date" : "2026-11-13T20:30:20Z",
@@ -769,21 +781,25 @@
         {
           "date" : "2026-12-28T22:02:29Z",
           "rating" : 1002
+        },
+        {
+          "date" : "2026-12-28T23:06:39Z",
+          "rating" : 996
         }
       ],
       "id" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "inactive" : false,
-      "lastPlayed" : "2026-12-28T22:02:29Z",
-      "losses" : 16,
+      "lastPlayed" : "2026-12-28T23:06:39Z",
+      "losses" : 17,
       "name" : "Tomáš Gabriel",
       "provisional" : false,
       "rank" : 3,
-      "rating" : 1002,
+      "rating" : 996,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -35,
-          "games" : 17,
+          "change" : -41,
+          "games" : 18,
           "season" : 20263
         },
         {
@@ -914,11 +930,11 @@
       "form" : [
         1,
         1,
-        1,
         0.5,
+        1,
         1
       ],
-      "games" : 24,
+      "games" : 25,
       "history" : [
         {
           "date" : "2026-11-13T22:15:23Z",
@@ -1015,21 +1031,25 @@
         {
           "date" : "2026-12-26T21:45:14Z",
           "rating" : 1151
+        },
+        {
+          "date" : "2026-12-28T23:06:39Z",
+          "rating" : 1163
         }
       ],
       "id" : "62AF7DA8-7C4E-4280-B3F1-ACFAD7455694",
       "inactive" : false,
-      "lastPlayed" : "2026-12-26T21:45:14Z",
+      "lastPlayed" : "2026-12-28T23:06:39Z",
       "losses" : 4,
       "name" : "Mikita Elinov",
       "provisional" : false,
       "rank" : 1,
-      "rating" : 1151,
+      "rating" : 1163,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 72,
-          "games" : 11,
+          "change" : 84,
+          "games" : 12,
           "season" : 20263
         },
         {
@@ -1039,7 +1059,7 @@
         }
       ],
       "startRating" : 1000,
-      "wins" : 19
+      "wins" : 20
     },
     {
       "draws" : 0,
