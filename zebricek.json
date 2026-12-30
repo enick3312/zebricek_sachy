@@ -649,9 +649,21 @@
       "white" : "4F348878-5F7C-44B5-8493-4F95775B53B1",
       "whiteBefore" : 969,
       "whiteChange" : 30
+    },
+    {
+      "black" : "4F348878-5F7C-44B5-8493-4F95775B53B1",
+      "blackBefore" : 999,
+      "blackChange" : -20,
+      "date" : "2026-12-30T21:14:09Z",
+      "rated" : true,
+      "result" : "1-0",
+      "season" : 20263,
+      "white" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
+      "whiteBefore" : 996,
+      "whiteChange" : 10
     }
   ],
-  "generated" : "2026-12-30T20:42:47Z",
+  "generated" : "2026-12-30T21:14:23Z",
   "location" : "",
   "name" : "Pub Ladder",
   "players" : [
@@ -659,12 +671,12 @@
       "draws" : 2,
       "form" : [
         1,
-        1,
         0,
         0,
-        0
+        0,
+        1
       ],
-      "games" : 33,
+      "games" : 34,
       "history" : [
         {
           "date" : "2026-11-13T20:30:20Z",
@@ -797,21 +809,25 @@
         {
           "date" : "2026-12-28T23:06:39Z",
           "rating" : 996
+        },
+        {
+          "date" : "2026-12-30T21:14:09Z",
+          "rating" : 1006
         }
       ],
       "id" : "11233BDD-DCDD-4A47-B5B7-53679DB7C5FF",
       "inactive" : false,
-      "lastPlayed" : "2026-12-28T23:06:39Z",
+      "lastPlayed" : "2026-12-30T21:14:09Z",
       "losses" : 17,
       "name" : "Tomáš Gabriel",
       "provisional" : false,
-      "rank" : 4,
-      "rating" : 996,
+      "rank" : 3,
+      "rating" : 1006,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -41,
-          "games" : 18,
+          "change" : -31,
+          "games" : 19,
           "season" : 20263
         },
         {
@@ -821,7 +837,7 @@
         }
       ],
       "startRating" : 1000,
-      "wins" : 14
+      "wins" : 15
     },
     {
       "draws" : 0,
@@ -1081,12 +1097,12 @@
       "draws" : 0,
       "form" : [
         0,
-        0,
         1,
         1,
-        1
+        1,
+        0
       ],
-      "games" : 22,
+      "games" : 23,
       "history" : [
         {
           "date" : "2026-11-18T19:34:21Z",
@@ -1175,21 +1191,25 @@
         {
           "date" : "2026-12-30T20:42:29Z",
           "rating" : 999
+        },
+        {
+          "date" : "2026-12-30T21:14:09Z",
+          "rating" : 979
         }
       ],
       "id" : "4F348878-5F7C-44B5-8493-4F95775B53B1",
       "inactive" : false,
-      "lastPlayed" : "2026-12-30T20:42:29Z",
-      "losses" : 14,
+      "lastPlayed" : "2026-12-30T21:14:09Z",
+      "losses" : 15,
       "name" : "Michal Čekan",
       "provisional" : false,
-      "rank" : 3,
-      "rating" : 999,
+      "rank" : 4,
+      "rating" : 979,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 70,
-          "games" : 10,
+          "change" : 50,
+          "games" : 11,
           "season" : 20263
         },
         {
